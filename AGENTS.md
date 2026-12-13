@@ -38,7 +38,7 @@ From source (30–60 min; run `04` in the background and poll its log):
 ./01-dependencias.sh && ./02-fuentes.sh && ./03-configurar.sh && ./04-compilar.sh
 ./05-instalar-en-wrapper.sh /Applications/AoMRetold.app
 ```
-Set `DONOR_WRAPPER=/path/to/any/Sikarugir.app` if `~/Applications/Sikarugir/AoMRetold.app` does not exist
+Set `DONOR_WRAPPER=/path/to/any/Sikarugir.app` if `/Applications/AoMRetold.app` does not exist
 (used for x86_64 freetype/gnutls at link time).
 
 ### 2. Verify (static)

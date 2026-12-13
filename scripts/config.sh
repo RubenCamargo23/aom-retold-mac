@@ -13,7 +13,7 @@ STAGE="$WORK/install"
 
 # Wrapper de Sikarugir del que se toman las librerías x86_64 (freetype, gnutls, MoltenVK...)
 # Cualquier wrapper creado con Sikarugir Creator sirve.
-DONOR_WRAPPER="${DONOR_WRAPPER:-$HOME/Applications/Sikarugir/AoMRetold.app}"
+DONOR_WRAPPER="${DONOR_WRAPPER:-/Applications/AoMRetold.app}"
 FW="$DONOR_WRAPPER/Contents/Frameworks"
 
 # PATH con las herramientas de Homebrew (bison y flex modernos, mingw-w64)
