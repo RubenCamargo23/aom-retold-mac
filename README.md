@@ -43,6 +43,7 @@ cd scripts
 ./00-descargar-precompilado.sh
 ./05-instalar-en-wrapper.sh /Applications/AoMRetold.app
 ./07-pantalla-de-carga.sh /Applications/AoMRetold.app   # ventana de carga mientras arranca (opcional)
+./08-alta-resolucion.sh /Applications/AoMRetold.app   # resolución Retina completa (opcional)
 ./06-verificar.sh                    # comprueba la instalación (añade --lanzar para probar el juego)
 ```
 

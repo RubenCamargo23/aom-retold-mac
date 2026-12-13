@@ -7,6 +7,7 @@ Las notas completas de cada versión están en [docs/releases/](docs/releases/).
 
 ### Añadido
 - Pantalla de carga que muestra la etapa del arranque y se cierra al aparecer el juego (`scripts/07-pantalla-de-carga.sh`).
+- Modo Retina opcional para jugar a la resolución real de la pantalla (`scripts/08-alta-resolucion.sh`).
 
 ## [1.0.0] - 2026-12-12
 

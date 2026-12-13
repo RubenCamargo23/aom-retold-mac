@@ -43,6 +43,7 @@ git clone https://github.com/RubenCamargo23/aom-retold-mac && cd aom-retold-mac/
 ./00-descargar-precompilado.sh
 ./05-instalar-en-wrapper.sh /Applications/AoMRetold.app
 ./07-pantalla-de-carga.sh /Applications/AoMRetold.app   # loading window while it starts (optional)
+./08-alta-resolucion.sh /Applications/AoMRetold.app   # full Retina resolution (optional)
 ./06-verificar.sh                    # checks the install (add --lanzar to test the game)
 ```
 
