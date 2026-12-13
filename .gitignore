@@ -1,0 +1,5 @@
+*.tar.gz
+build/
+install/
+*.log
+.DS_Store

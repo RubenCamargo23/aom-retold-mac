@@ -1,0 +1,28 @@
+--- a/dlls/ntdll/unix/loader.c	2026-12-12 19:58:33
++++ b/dlls/ntdll/unix/loader.c	2026-12-12 19:58:33
+@@ -387,12 +387,22 @@
+ static void set_dll_path(void)
+ {
+     char *p, *path = getenv( "WINEDLLPATH" );
+-    int i, count = 0;
++    char *prepend = getenv( "WINEDLLPATH_PREPEND" );
++    int i, count = 0, pcount = 0;
+ 
+     if (path) for (p = path, count = 1; *p; p++) if (*p == ':') count++;
+-
+-    dll_paths = malloc( (count + 2) * sizeof(*dll_paths) );
++    if (prepend && *prepend) for (p = prepend, pcount = 1; *p; p++) if (*p == ':') pcount++;
++
++    dll_paths = malloc( (count + pcount + 2) * sizeof(*dll_paths) );
+     count = 0;
++
++    /* local patch: WINEDLLPATH_PREPEND entries take precedence over the builtin dir */
++    if (prepend && *prepend)
++    {
++        prepend = strdup(prepend);
++        for (p = strtok( prepend, ":" ); p; p = strtok( NULL, ":" )) dll_paths[count++] = strdup( p );
++        free( prepend );
++    }
+ 
+     if (!build_dir) dll_paths[count++] = dll_dir;
+ 
