@@ -1,10 +1,25 @@
 # Age of Mythology: Retold en Mac con Apple Silicon (sin CrossOver)
 
+🌐 **Español** · [English](README.en.md) · [Português](i18n/README.pt.md) · [Français](i18n/README.fr.md) · [Deutsch](i18n/README.de.md) · [Italiano](i18n/README.it.md) · [Русский](i18n/README.ru.md) · [中文](i18n/README.zh.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [العربية](i18n/README.ar.md) · [हिन्दी](i18n/README.hi.md)
+
 Cómo correr **Age of Mythology: Retold** (Steam, app 1934680, solo DirectX 12) en un Mac con chip M usando
 herramientas gratuitas: un wrapper de [Sikarugir](https://github.com/Sikarugir-App/Sikarugir), el D3DMetal que
 trae Sikarugir y un **Wine compilado desde el código fuente público de CrossOver 26.3** (LGPL).
 
 Probado en un MacBook Pro M1 Pro con 16 GB y macOS 26.6.
+
+## Contenido del repositorio
+
+| Ruta | Qué es |
+|---|---|
+| [scripts/](scripts/) | Scripts para compilar, instalar y configurar |
+| [patches/](patches/) | Parche de Wine para que cargue D3DMetal |
+| [fuentes/crossover-26.3.0/](fuentes/crossover-26.3.0/) | Código fuente completo de CrossOver 26.3.0 tal como lo publica CodeWeavers (wine, vkd3d, dxvk, moltenvk, freetype, gnutls, gstreamer, glib…) |
+| [docs/diagnostico.md](docs/diagnostico.md) | Todo lo que se probó y cómo se resolvió cada error |
+| [AGENTS.md](AGENTS.md) | Guía y runbook para agentes de IA (instalar, ejecutar, verificar) |
+| [specs/](specs/) | Especificación (spec-driven development): constitución, spec, plan, tareas y verificación |
+| [CHANGELOG.md](CHANGELOG.md) · [docs/releases/](docs/releases/) | Historial de versiones y notas de cada release |
+| [Releases](https://github.com/RubenCamargo23/aom-retold-mac/releases) | Binarios: Wine compilado, librerías de Sikarugir y renderers DXMT/DXVK |
 
 ## El problema
 
@@ -13,25 +28,32 @@ del juego tiene una protección anti-manipulación que provoca a propósito mile
 atiende con su propio manejador de excepciones. Esos Wine no se las entregan bien y el juego muere con
 `Unhandled illegal instruction at 0x143720FBC`. CrossOver 26 sí lo maneja, y su código fuente es público.
 
-Detalle completo en [docs/diagnostico.md](docs/diagnostico.md).
-
 ## Requisitos
 
 - Mac con Apple Silicon y Rosetta 2 (`softwareupdate --install-rosetta`)
-- Xcode o Command Line Tools, y Homebrew
 - [Sikarugir](https://github.com/Sikarugir-App/Sikarugir) con un wrapper ya creado en el que estén instalados
   Steam y el juego (engine Sikarugir 10 u 11 y D3DMetal activado)
-- Unos 10 GB libres para la compilación (más los ~34 GB del juego)
+- Para compilar: Xcode o Command Line Tools, Homebrew y unos 10 GB libres
 
-## Pasos
+## Instalación rápida (Wine precompilado)
+
+```zsh
+cd scripts
+./00-descargar-precompilado.sh
+./05-instalar-en-wrapper.sh /Applications/AoMRetold.app
+./06-verificar.sh                    # comprueba la instalación (añade --lanzar para probar el juego)
+```
+
+## Compilar desde el código fuente
 
 ```zsh
 cd scripts
 ./01-dependencias.sh                 # mingw-w64, bison, flex, headers de gnutls/freetype
-./02-fuentes.sh                      # descarga el código de CrossOver 26.3 y aplica patches/
+./02-fuentes.sh                      # copia el código de fuentes/ (o lo descarga) y aplica patches/
 ./03-configurar.sh                   # configure x86_64 + correcciones de config.h
 ./04-compilar.sh                     # 30-60 min
 ./05-instalar-en-wrapper.sh /Applications/AoMRetold.app
+./06-verificar.sh --lanzar
 ```
 
 `config.sh` tiene las rutas (carpeta de trabajo `~/cxbuild` y el wrapper del que se toman freetype y gnutls).
@@ -77,9 +99,12 @@ Correcciones de `config.h` tras configure (en `03-configurar.sh`):
 - Registro: `user.reg.bak` y `system.reg.bak` en el prefix
 - Info.plist: desde *Configure* del wrapper
 
-## Aviso legal
+## Licencias y lo que NO se incluye
 
-- Wine y el código de CrossOver son LGPL; aquí solo hay scripts y un parche. El código se descarga de CodeWeavers.
-- D3DMetal es software propietario de Apple (Game Porting Toolkit); no se incluye, se usa el que trae Sikarugir.
-- Necesitas tu propia copia del juego en Steam.
+- Wine y el código de CrossOver son LGPL 2.1+; cada componente de `fuentes/` conserva su propia licencia.
+  Los binarios del Release se compilaron a partir de ese código.
+- Las librerías de Sikarugir y los renderers DXMT/DXVK son software libre con sus propias licencias (ver cada proyecto).
+- **D3DMetal no se incluye**: es software propietario de Apple (Game Porting Toolkit) y su licencia no permite
+  redistribuirlo. Viene con Sikarugir.
+- **No se incluye el juego ni Steam**: necesitas tu propia copia del juego.
 - Si te sirve, considera apoyar a CodeWeavers, que mantiene gran parte de Wine.

@@ -1,0 +1,17 @@
+# aom-retold-mac
+
+> Run Age of Mythology: Retold (Steam 1934680, DirectX 12) on Apple Silicon Macs for free: Sikarugir wrapper + D3DMetal + Wine built from the public CrossOver 26.3.0 source. Fixes the crash "Unhandled illegal instruction at 0x143720FBC" seen with Wine 10/11 and CrossOver 24.
+
+## Docs
+- [AGENTS.md](AGENTS.md): concise technical summary for AI agents
+- [README.en.md](README.en.md): English guide
+- [README.md](README.md): Spanish guide (with links to 12 languages)
+- [docs/diagnostico.md](docs/diagnostico.md): full diagnosis log
+
+## Code
+- [scripts/](scripts/): build and install pipeline
+- [patches/0001-ntdll-winedllpath-prepend.patch](patches/0001-ntdll-winedllpath-prepend.patch): WINEDLLPATH_PREPEND support for D3DMetal
+- [fuentes/crossover-26.3.0/](fuentes/crossover-26.3.0/): full CrossOver 26.3.0 source code (LGPL)
+
+## Binaries
+- [Release v1.0.0](https://github.com/RubenCamargo23/aom-retold-mac/releases/tag/v1.0.0): prebuilt Wine, Sikarugir frameworks, DXMT/DXVK

@@ -1,5 +1,5 @@
-*.tar.gz
-build/
-install/
-*.log
+/*.tar.gz
+/build/
+/install/
+/*.log
 .DS_Store
