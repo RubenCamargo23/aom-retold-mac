@@ -66,7 +66,8 @@ El paso 5 guarda el engine original en `Contents/SharedSupport/wine.orig`, insta
 
 Al abrir la app, Steam arranca oculto, inicia sesión y lanza el juego solo. La primera vez tarda varios minutos.
 Con el paso 7 aparece una ventana de carga que muestra la etapa (Steam, sesión, juego) y se cierra sola cuando
-aparece el juego; su código está en [loader/AoMLoading.swift](loader/AoMLoading.swift).
+aparece el juego. Después vigila en segundo plano y, al salir del juego, cierra Steam para que la app no quede
+abierta (si no, el siguiente clic no hace nada). Su código está en [loader/AoMLoading.swift](loader/AoMLoading.swift).
 
 ## Qué se cambia y por qué
 

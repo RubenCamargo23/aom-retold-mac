@@ -27,6 +27,9 @@ final class Loader: NSObject, NSApplicationDelegate {
     var stage = 0
     var sawLauncher = false
     var sawGame = false
+    var watching = false      // el juego ya se ve: la ventana se oculta y se vigila su cierre
+    var gameGoneSince: Date?
+    var shuttingDown = false
 
     override init() {
         let f = DateFormatter()
@@ -127,11 +130,13 @@ final class Loader: NSObject, NSApplicationDelegate {
         // Abierto sin que la app esté arrancando (por ejemplo al salir): no molestar
         if !sawLauncher && elapsed > 20 { NSApp.terminate(nil); return }
 
+        if watching { return watchGame(launcher: launcher) }
+
         if gameWindowVisible() {
             spinner.doubleValue = 4
             status.stringValue = "¡Listo!"
-            timer?.invalidate()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { NSApp.terminate(nil) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { self.window.orderOut(nil) }
+            watching = true
             return
         }
 
@@ -153,6 +158,40 @@ final class Loader: NSObject, NSApplicationDelegate {
         }
     }
 
+    // Cuando el juego termina, Steam (oculto por -silent) se queda abierto y la app ya no vuelve a
+    // arrancar al hacer clic. Por eso, al cerrar el juego se cierra Steam de forma ordenada.
+    func watchGame(launcher: Bool) {
+        if !launcher { NSApp.terminate(nil); return }
+        if running("AoMRT_s.exe") { gameGoneSince = nil; return }
+        if gameGoneSince == nil { gameGoneSince = Date() }
+        let gone = Date().timeIntervalSince(gameGoneSince!)
+        if gone > 15 && !shuttingDown {          // margen para que Steam suba las partidas a la nube
+            shuttingDown = true
+            wine(["C:\\Program Files (x86)\\Steam\\steam.exe", "-shutdown"])
+        }
+        if gone > 120 {                          // Steam no respondió: cerrar todo el prefix
+            wineserver(["-k"])
+            NSApp.terminate(nil)
+        }
+    }
+
+    var support: URL { wrapper.appendingPathComponent("Contents/SharedSupport") }
+
+    func run(_ exe: URL, _ args: [String]) {
+        let p = Process()
+        p.executableURL = exe
+        p.arguments = args
+        var env = ProcessInfo.processInfo.environment
+        env["WINEPREFIX"] = support.appendingPathComponent("prefix").path
+        env["WINEDEBUG"] = "-all"
+        p.environment = env
+        p.standardOutput = FileHandle.nullDevice
+        p.standardError = FileHandle.nullDevice
+        try? p.run()
+    }
+    func wine(_ args: [String]) { run(support.appendingPathComponent("wine/bin/wine"), args) }
+    func wineserver(_ args: [String]) { run(support.appendingPathComponent("wine/bin/wineserver"), args) }
+
     func finish(_ text: String, error: Bool) {
         timer?.invalidate()
         status.stringValue = text
@@ -164,7 +203,11 @@ final class Loader: NSObject, NSApplicationDelegate {
         if error { NSSound.beep() }
     }
 
-    @objc func quit() { NSApp.terminate(nil) }
+    @objc func quit() {
+        // Si se cierra tras un error, cerrar también Steam para que el próximo intento arranque limpio
+        if !running("AoMRT_s.exe") { wine(["C:\\Program Files (x86)\\Steam\\steam.exe", "-shutdown"]) }
+        NSApp.terminate(nil)
+    }
 }
 
 let app = NSApplication.shared
