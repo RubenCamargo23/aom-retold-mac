@@ -13,6 +13,7 @@ Probado en un MacBook Pro M1 Pro con 16 GB y macOS 26.6.
 | Ruta | Qué es |
 |---|---|
 | [scripts/](scripts/) | Scripts para compilar, instalar y configurar |
+| [loader/](loader/) | Pantalla de carga (Swift) que se muestra mientras arranca el juego |
 | [patches/](patches/) | Parche de Wine para que cargue D3DMetal |
 | [fuentes/crossover-26.3.0/](fuentes/crossover-26.3.0/) | Código fuente completo de CrossOver 26.3.0 tal como lo publica CodeWeavers (wine, vkd3d, dxvk, moltenvk, freetype, gnutls, gstreamer, glib…) |
 | [docs/diagnostico.md](docs/diagnostico.md) | Todo lo que se probó y cómo se resolvió cada error |
@@ -41,6 +42,7 @@ atiende con su propio manejador de excepciones. Esos Wine no se las entregan bie
 cd scripts
 ./00-descargar-precompilado.sh
 ./05-instalar-en-wrapper.sh /Applications/AoMRetold.app
+./07-pantalla-de-carga.sh /Applications/AoMRetold.app   # ventana de carga mientras arranca (opcional)
 ./06-verificar.sh                    # comprueba la instalación (añade --lanzar para probar el juego)
 ```
 
@@ -62,6 +64,8 @@ El paso 5 guarda el engine original en `Contents/SharedSupport/wine.orig`, insta
 `Info.plist` y pone la botella en Windows 11. Antes de ejecutarlo cierra la ventana *Configure* del wrapper.
 
 Al abrir la app, Steam arranca oculto, inicia sesión y lanza el juego solo. La primera vez tarda varios minutos.
+Con el paso 7 aparece una ventana de carga que muestra la etapa (Steam, sesión, juego) y se cierra sola cuando
+aparece el juego; su código está en [loader/AoMLoading.swift](loader/AoMLoading.swift).
 
 ## Qué se cambia y por qué
 

@@ -33,6 +33,10 @@ Legend: `[x]` done · `[ ]` open · `(H)` requires a human
 - [x] T043 `AGENTS.md`, `llms.txt`, specs
 - [x] T044 Guides in 12 languages
 
+## Phase 5 — UX
+- [x] T050 Loading window with launch stages (`loader/`, `scripts/07-pantalla-de-carga.sh`)
+- [ ] T051 (H) Confirm loading window on a cold launch
+
 ## Backlog
 - [ ] T100 Steam UI visible with CX26 engine (try DXMT d3d11 for `steamwebhelper.exe` via AppDefaults)
 - [ ] T101 Build with OpenGL/EGL support

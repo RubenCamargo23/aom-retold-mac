@@ -13,6 +13,7 @@ Tested on a MacBook Pro M1 Pro, 16 GB, macOS 26.6.
 | Path | What it is |
 |---|---|
 | [scripts/](scripts/) | Build, install, configure and verify scripts |
+| [loader/](loader/) | Loading screen (Swift) shown while the game starts |
 | [patches/](patches/) | Wine patch so D3DMetal gets loaded |
 | [fuentes/crossover-26.3.0/](fuentes/crossover-26.3.0/) | Full CrossOver 26.3.0 source as published by CodeWeavers (wine, vkd3d, dxvk, moltenvk, freetype, gnutls, gstreamer, glib…) |
 | [docs/diagnostico.md](docs/diagnostico.md) | Everything that was tried and how each error was solved (Spanish) |
@@ -41,6 +42,7 @@ handler. Those Wine versions don't deliver them correctly and the game dies with
 git clone https://github.com/RubenCamargo23/aom-retold-mac && cd aom-retold-mac/scripts
 ./00-descargar-precompilado.sh
 ./05-instalar-en-wrapper.sh /Applications/AoMRetold.app
+./07-pantalla-de-carga.sh /Applications/AoMRetold.app   # loading window while it starts (optional)
 ./06-verificar.sh                    # checks the install (add --lanzar to test the game)
 ```
 

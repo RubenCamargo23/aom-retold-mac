@@ -92,6 +92,7 @@ cp "$SS/prefix/user.reg.bak" "$SS/prefix/user.reg"; cp "$SS/prefix/system.reg.ba
 | Path | Content |
 |---|---|
 | `scripts/` | Build/install pipeline (`00` prebuilt download, `01`–`04` build, `05` install into wrapper). Shared vars in `scripts/config.sh` |
+| `loader/AoMLoading.swift` | Loading window (AppKit). Installed by `scripts/07-pantalla-de-carga.sh` into `<wrapper>/Contents/Resources/AoMLoading.app` and opened from `CLI Custom Commands`; tracks Steam logs and closes when an `AoMRT_s.exe` window ≥ 640×480 is on screen |
 | `patches/0001-ntdll-winedllpath-prepend.patch` | Adds `WINEDLLPATH_PREPEND` support to `dlls/ntdll/unix/loader.c` `set_dll_path()` so D3DMetal DLLs override builtins |
 | `fuentes/crossover-26.3.0/` | Unmodified CrossOver 26.3.0 source tarball contents (wine, vkd3d, dxvk, moltenvk, freetype, gnutls, gstreamer, glib, ghostscript, busybox, cabextract…) |
 | `docs/diagnostico.md` | Full diagnosis log (Spanish) |

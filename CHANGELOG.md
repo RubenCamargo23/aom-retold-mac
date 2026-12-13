@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [SemVer](https://semver.org/lang/es/).
 Las notas completas de cada versión están en [docs/releases/](docs/releases/).
 
+## [Sin publicar]
+
+### Añadido
+- Pantalla de carga que muestra la etapa del arranque y se cierra al aparecer el juego (`scripts/07-pantalla-de-carga.sh`).
+
 ## [1.0.0] - 2026-12-12
 
 ### Añadido
